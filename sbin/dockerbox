@@ -456,6 +456,7 @@ dockerbox_start() {
     log warn "Disk image version (${installed_disk_version}) mismatch script expected version (${DISKVERSION}). Consider upgrade."
   fi
 
+  ${GREP} '^nameserver' /etc/resolv.conf | ${GREP} -v '127\.0\.0\.' > "${CONF_DIR}/resolv.conf"
   log info "Start ${DOCKERBOX_VM} daemon"
   ${DAEMON} -p ${DOCKERBOX_PID_FILE} -P ${DAEMON_PID_FILE} -t "${VM_MANAGER_DAEMON_ID}" "${0}" _manage_vm
 
